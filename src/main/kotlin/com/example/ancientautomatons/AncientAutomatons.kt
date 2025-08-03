@@ -1,12 +1,15 @@
 package com.example.ancientautomatons
 
+import com.example.ancientautomatons.block.AssemblyCoreBlock
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.`object`.builder.v1.block.FabricBlockSettings
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings
+import net.fabricmc.fabric.api.screenhandler.v1.ScreenHandlerRegistry
 import net.minecraft.block.Block
 import net.minecraft.block.Material
 import net.minecraft.item.BlockItem
 import net.minecraft.item.Item
+import net.minecraft.screen.ScreenHandlerType
 import net.minecraft.util.Identifier
 import net.minecraft.util.registry.Registry
 import org.slf4j.Logger
@@ -20,7 +23,7 @@ class AncientAutomatons : ModInitializer {
         // Blocks
         lateinit var EXCAVATOR_CORE_BLOCK: Block
         lateinit var DEFENSE_TURRET_BLOCK: Block
-        lateinit var ASSEMBLY_CORE_BLOCK: Block
+        lateinit var ASSEMBLY_CORE_BLOCK: AssemblyCoreBlock
         
         // Items
         lateinit var EXCAVATOR_CORE_ITEM: BlockItem
@@ -31,10 +34,20 @@ class AncientAutomatons : ModInitializer {
         lateinit var GOLEM_ARM_ITEM: Item
         lateinit var GOLEM_CORE_ITEM: Item
         lateinit var GOLEM_LEG_ITEM: Item
+        
+        // Screen handlers
+        lateinit var ASSEMBLY_CORE_SCREEN_HANDLER: ScreenHandlerType<*>
     }
     
     override fun onInitialize() {
         LOGGER.info("Initializing Ancient Automatons mod")
+        
+        // Register screen handlers
+        ASSEMBLY_CORE_SCREEN_HANDLER = ScreenHandlerRegistry.registerSimple(
+            Identifier(MOD_ID, "assembly_core_screen_handler")
+        ) { syncId, inventory, buf ->
+            AssemblyCoreScreenHandler(syncId, inventory, buf)
+        }
         
         // Register blocks
         EXCAVATOR_CORE_BLOCK = Registry.register(
@@ -52,8 +65,11 @@ class AncientAutomatons : ModInitializer {
         ASSEMBLY_CORE_BLOCK = Registry.register(
             Registry.BLOCK,
             Identifier(MOD_ID, "assembly_core"),
-            Block(FabricBlockSettings.of(Material.METAL).strength(5.0f))
+            AssemblyCoreBlock()
         )
+        
+        // Register block entities
+        AssemblyCoreBlock.register()
         
         // Register block items
         EXCAVATOR_CORE_ITEM = Registry.register(
