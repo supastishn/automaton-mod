@@ -1,6 +1,7 @@
 package com.example.ancientautomatons
 
 import com.example.ancientautomatons.block.AssemblyCoreBlock
+import com.example.ancientautomatons.block.DefenseTurretBlock
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.`object`.builder.v1.block.FabricBlockSettings
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings
@@ -22,7 +23,7 @@ class AncientAutomatons : ModInitializer {
         
         // Blocks
         lateinit var EXCAVATOR_CORE_BLOCK: Block
-        lateinit var DEFENSE_TURRET_BLOCK: Block
+        lateinit var DEFENSE_TURRET_BLOCK: DefenseTurretBlock
         lateinit var ASSEMBLY_CORE_BLOCK: AssemblyCoreBlock
         
         // Items
@@ -59,7 +60,7 @@ class AncientAutomatons : ModInitializer {
         DEFENSE_TURRET_BLOCK = Registry.register(
             Registry.BLOCK,
             Identifier(MOD_ID, "defense_turret"),
-            Block(FabricBlockSettings.of(Material.METAL).strength(5.0f))
+            DefenseTurretBlock()
         )
         
         ASSEMBLY_CORE_BLOCK = Registry.register(
@@ -70,6 +71,7 @@ class AncientAutomatons : ModInitializer {
         
         // Register block entities
         AssemblyCoreBlock.register()
+        DefenseTurretBlock.register()
         
         // Register block items
         EXCAVATOR_CORE_ITEM = Registry.register(
