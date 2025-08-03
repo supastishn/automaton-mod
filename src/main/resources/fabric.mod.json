@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "ancientautomatons",
+  "version": "${version}",
+  "name": "Ancient Automatons",
+  "description": "A mod adding ancient mechanical automatons with mining, defense, and assembly capabilities",
+  "authors": [
+    "YourName"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/ancientautomatons/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "com.example.ancientautomatons.AncientAutomatons"
+      }
+    ]
+  },
+  "mixins": [
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric": "*",
+    "fabric-language-kotlin": ">=1.9.0",
+    "minecraft": "1.21.8",
+    "java": ">=17"
+  },
+  "suggests": {
+  }
+}
