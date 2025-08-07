@@ -3,6 +3,8 @@ package com.example.ancientautomatons
 import com.example.ancientautomatons.block.AssemblyCoreBlock
 import com.example.ancientautomatons.block.DefenseTurretBlock
 import com.example.ancientautomatons.block.ExcavatorCoreBlock
+import com.example.ancientautomatons.screen.AssemblyCoreScreenHandler
+import com.example.ancientautomatons.screen.ExcavatorCoreScreenHandler
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.`object`.builder.v1.block.FabricBlockSettings
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings
@@ -36,9 +38,11 @@ class AncientAutomatons : ModInitializer {
         lateinit var GOLEM_ARM_ITEM: Item
         lateinit var GOLEM_CORE_ITEM: Item
         lateinit var GOLEM_LEG_ITEM: Item
+        lateinit var GOLEM_ITEM: Item
         
         // Screen handlers
         lateinit var ASSEMBLY_CORE_SCREEN_HANDLER: ScreenHandlerType<*>
+        lateinit var EXCAVATOR_CORE_SCREEN_HANDLER: ScreenHandlerType<*>
     }
     
     override fun onInitialize() {
@@ -49,6 +53,12 @@ class AncientAutomatons : ModInitializer {
             Identifier(MOD_ID, "assembly_core_screen_handler")
         ) { syncId, inventory, buf ->
             AssemblyCoreScreenHandler(syncId, inventory, buf)
+        }
+
+        EXCAVATOR_CORE_SCREEN_HANDLER = ScreenHandlerRegistry.registerSimple(
+            Identifier(MOD_ID, "excavator_core_screen_handler")
+        ) { syncId, inventory, buf ->
+            ExcavatorCoreScreenHandler(syncId, inventory, buf)
         }
         
         // Register blocks
@@ -110,6 +120,12 @@ class AncientAutomatons : ModInitializer {
         GOLEM_LEG_ITEM = Registry.register(
             Registry.ITEM,
             Identifier(MOD_ID, "golem_leg"),
+            Item(FabricItemSettings())
+        )
+
+        GOLEM_ITEM = Registry.register(
+            Registry.ITEM,
+            Identifier(MOD_ID, "golem"),
             Item(FabricItemSettings())
         )
         

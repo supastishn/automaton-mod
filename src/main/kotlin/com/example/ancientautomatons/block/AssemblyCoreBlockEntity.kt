@@ -99,36 +99,17 @@ class AssemblyCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     }
     
     private fun getAssemblyResult(): ItemStack {
-        // Check for golem arm recipe
-        if (getStack(0).item == AncientAutomatons.GOLEM_CORE_ITEM && 
-            getStack(1).item == AncientAutomatons.GOLEM_ARM_ITEM && 
-            getStack(2).isEmpty && 
-            getStack(3).isEmpty && 
-            getStack(4).isEmpty && 
-            getStack(5).isEmpty) {
-            return ItemStack(AncientAutomatons.GOLEM_ARM_ITEM, 1)
+        // Check for Golem recipe: 1 core, 2 arms, 2 legs
+        if (getStack(0).item == AncientAutomatons.GOLEM_CORE_ITEM &&
+            getStack(1).item == AncientAutomatons.GOLEM_ARM_ITEM &&
+            getStack(2).item == AncientAutomatons.GOLEM_ARM_ITEM &&
+            getStack(3).item == AncientAutomatons.GOLEM_LEG_ITEM &&
+            getStack(4).item == AncientAutomatons.GOLEM_LEG_ITEM &&
+            getStack(5).isEmpty
+        ) {
+            return ItemStack(AncientAutomatons.GOLEM_ITEM, 1)
         }
-        
-        // Check for golem leg recipe
-        if (getStack(0).item == AncientAutomatons.GOLEM_CORE_ITEM && 
-            getStack(1).item == AncientAutomatons.GOLEM_LEG_ITEM && 
-            getStack(2).isEmpty && 
-            getStack(3).isEmpty && 
-            getStack(4).isEmpty && 
-            getStack(5).isEmpty) {
-            return ItemStack(AncientAutomatons.GOLEM_LEG_ITEM, 1)
-        }
-        
-        // Check for basic golem recipe
-        if (getStack(0).item == AncientAutomatons.GOLEM_CORE_ITEM && 
-            getStack(1).item == AncientAutomatons.GOLEM_ARM_ITEM && 
-            getStack(2).item == AncientAutomatons.GOLEM_LEG_ITEM && 
-            getStack(3).isEmpty && 
-            getStack(4).isEmpty && 
-            getStack(5).isEmpty) {
-            return ItemStack(AncientAutomatons.GOLEM_CORE_ITEM, 1)
-        }
-        
+
         return ItemStack.EMPTY
     }
     

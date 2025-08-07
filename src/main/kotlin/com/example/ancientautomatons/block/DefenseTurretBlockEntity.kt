@@ -24,16 +24,21 @@ class DefenseTurretBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     
     fun tick() {
         if (world?.isClient == true) return
-        
+
         if (cooldown > 0) {
             cooldown--
         }
-        
+
+        if (world?.isReceivingRedstonePower(pos) != true) {
+            target = null
+            return
+        }
+
         // Find target if we don't have one or current target is invalid
         if (target == null || !isValidTarget(target!!)) {
             target = findTarget()
         }
-        
+
         // Shoot at target if available and cooldown is ready
         if (target != null && cooldown <= 0) {
             shootAtTarget()

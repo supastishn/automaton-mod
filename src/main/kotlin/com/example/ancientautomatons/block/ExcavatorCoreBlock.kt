@@ -6,10 +6,15 @@ import net.minecraft.block.*
 import net.minecraft.block.entity.BlockEntity
 import net.minecraft.block.entity.BlockEntityTicker
 import net.minecraft.block.entity.BlockEntityType
+import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.item.ItemPlacementContext
+import net.minecraft.screen.NamedScreenHandlerFactory
 import net.minecraft.state.StateManager
 import net.minecraft.state.property.Properties
+import net.minecraft.util.ActionResult
+import net.minecraft.util.Hand
 import net.minecraft.util.Identifier
+import net.minecraft.util.hit.BlockHitResult
 import net.minecraft.util.math.BlockPos
 import net.minecraft.util.math.Direction
 import net.minecraft.util.registry.Registry
@@ -53,5 +58,22 @@ class ExcavatorCoreBlock : Block(FabricBlockSettings.of(Material.METAL).strength
         return checkType(type, EXCAVATOR_CORE_BLOCK_ENTITY) { world, pos, state, blockEntity ->
             (blockEntity as ExcavatorCoreBlockEntity).tick()
         }
+    }
+
+    override fun onUse(
+        state: BlockState,
+        world: World,
+        pos: BlockPos,
+        player: PlayerEntity,
+        hand: Hand,
+        hit: BlockHitResult
+    ): ActionResult {
+        if (!world.isClient) {
+            val screenHandlerFactory = world.getBlockEntity(pos) as? NamedScreenHandlerFactory
+            if (screenHandlerFactory != null) {
+                player.openHandledScreen(screenHandlerFactory)
+            }
+        }
+        return ActionResult.SUCCESS
     }
 }

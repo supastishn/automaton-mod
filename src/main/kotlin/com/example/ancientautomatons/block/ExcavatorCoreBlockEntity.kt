@@ -1,20 +1,25 @@
 package com.example.ancientautomatons.block
 
+import com.example.ancientautomatons.screen.ExcavatorCoreScreenHandler
 import net.minecraft.block.Block
 import net.minecraft.block.BlockState
 import net.minecraft.block.entity.BlockEntity
 import net.minecraft.entity.player.PlayerEntity
+import net.minecraft.entity.player.PlayerInventory
 import net.minecraft.inventory.Inventories
 import net.minecraft.inventory.Inventory
 import net.minecraft.item.ItemStack
 import net.minecraft.nbt.NbtCompound
+import net.minecraft.screen.NamedScreenHandlerFactory
+import net.minecraft.screen.ScreenHandler
 import net.minecraft.server.world.ServerWorld
+import net.minecraft.text.Text
 import net.minecraft.util.collection.DefaultedList
 import net.minecraft.util.math.BlockPos
 
 class ExcavatorCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     ExcavatorCoreBlock.EXCAVATOR_CORE_BLOCK_ENTITY, pos, state
-), Inventory {
+), Inventory, NamedScreenHandlerFactory {
 
     private val inventory = DefaultedList.ofSize(9, ItemStack.EMPTY)
     private var miningCooldown = 0
@@ -93,5 +98,13 @@ class ExcavatorCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     override fun writeNbt(nbt: NbtCompound) {
         super.writeNbt(nbt)
         Inventories.writeNbt(nbt, inventory)
+    }
+
+    override fun createMenu(syncId: Int, playerInventory: PlayerInventory, player: PlayerEntity): ScreenHandler {
+        return ExcavatorCoreScreenHandler(syncId, playerInventory, this)
+    }
+
+    override fun getDisplayName(): Text {
+        return Text.translatable("container.ancientautomatons.excavator_core")
     }
 }
