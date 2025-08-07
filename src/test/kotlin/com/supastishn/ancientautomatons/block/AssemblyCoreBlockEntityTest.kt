@@ -118,4 +118,66 @@ class AssemblyCoreBlockEntityTest {
         assertTrue(outputStack.isEmpty, "Output should be empty")
         assertEquals(1, assemblyCore.getStack(0).count, "Input should not be consumed")
     }
+
+    @Test
+    fun `tryAssembleItem crafts and stacks item when output is not empty but compatible`() {
+        // Given inventory has correct items for a golem
+        assemblyCore.setStack(0, ItemStack(golemCoreItem, 1))
+        assemblyCore.setStack(1, ItemStack(golemArmItem, 1))
+        assemblyCore.setStack(2, ItemStack(golemArmItem, 1))
+        assemblyCore.setStack(3, ItemStack(golemLegItem, 1))
+        assemblyCore.setStack(4, ItemStack(golemLegItem, 1))
+
+        // And output slot already has one golem
+        val golemStack = ItemStack(golemItem, 1)
+        every { golemStack.maxCount } returns 64
+        assemblyCore.setStack(AssemblyCoreBlockEntity.OUTPUT_SLOT, golemStack)
+
+        mockkStatic(ItemStack::class)
+        every { ItemStack.areItemsEqual(any(), any()) } returns true
+
+        // When
+        assemblyCore.tryAssembleItem()
+
+        // Then output slot should have two golems
+        val outputStack = assemblyCore.getStack(AssemblyCoreBlockEntity.OUTPUT_SLOT)
+        assertEquals(2, outputStack.count)
+
+        // And inputs should be consumed
+        for (i in 0 until AssemblyCoreBlockEntity.INPUT_SLOTS) {
+            assertTrue(assemblyCore.getStack(i).isEmpty, "Input slot $i should be empty")
+        }
+
+        unmockkStatic(ItemStack::class)
+    }
+
+    @Test
+    fun `tryAssembleItem does nothing when output is full`() {
+        // Given inventory has correct items for a golem
+        assemblyCore.setStack(0, ItemStack(golemCoreItem, 1))
+        assemblyCore.setStack(1, ItemStack(golemArmItem, 1))
+        assemblyCore.setStack(2, ItemStack(golemArmItem, 1))
+        assemblyCore.setStack(3, ItemStack(golemLegItem, 1))
+        assemblyCore.setStack(4, ItemStack(golemLegItem, 1))
+
+        // And output slot already has a full stack of golems
+        val golemStack = ItemStack(golemItem, 64)
+        every { golemStack.maxCount } returns 64
+        assemblyCore.setStack(AssemblyCoreBlockEntity.OUTPUT_SLOT, golemStack)
+
+        mockkStatic(ItemStack::class)
+        every { ItemStack.areItemsEqual(any(), any()) } returns true
+
+        // When
+        assemblyCore.tryAssembleItem()
+
+        // Then output slot should still have 64 golems
+        val outputStack = assemblyCore.getStack(AssemblyCoreBlockEntity.OUTPUT_SLOT)
+        assertEquals(64, outputStack.count)
+
+        // And inputs should NOT be consumed
+        assertFalse(assemblyCore.getStack(0).isEmpty, "Input slot 0 should not be empty")
+
+        unmockkStatic(ItemStack::class)
+    }
 }

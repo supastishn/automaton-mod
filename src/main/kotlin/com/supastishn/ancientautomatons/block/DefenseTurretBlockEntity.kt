@@ -19,8 +19,8 @@ class DefenseTurretBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         private const val SHOOT_COOLDOWN = 20 // ticks
     }
     
-    private var cooldown = 0
-    private var target: LivingEntity? = null
+    internal var cooldown = 0
+    internal var target: LivingEntity? = null
     
     fun tick() {
         if (world?.isClient == true) return
@@ -46,7 +46,7 @@ class DefenseTurretBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         }
     }
     
-    private fun findTarget(): LivingEntity? {
+    internal fun findTarget(): LivingEntity? {
         val box = Box(
             pos.x - SEARCH_RADIUS, pos.y - SEARCH_RADIUS, pos.z - SEARCH_RADIUS,
             pos.x + SEARCH_RADIUS, pos.y + SEARCH_RADIUS, pos.z + SEARCH_RADIUS
@@ -71,13 +71,13 @@ class DefenseTurretBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         return closest
     }
     
-    private fun isValidTarget(entity: LivingEntity): Boolean {
+    internal fun isValidTarget(entity: LivingEntity): Boolean {
         return !entity.isRemoved && 
                entity.isAlive && 
                entity.squaredDistanceTo(Vec3d.of(pos)) <= SEARCH_RADIUS * SEARCH_RADIUS
     }
     
-    private fun shootAtTarget() {
+    internal fun shootAtTarget() {
         target?.let { targetEntity ->
             // For now, just deal damage directly
             // In a more advanced implementation, we would spawn an actual projectile

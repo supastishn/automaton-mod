@@ -22,7 +22,7 @@ class ExcavatorCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
 ), Inventory, NamedScreenHandlerFactory {
 
     private val inventory = DefaultedList.ofSize(9, ItemStack.EMPTY)
-    private var miningCooldown = 0
+    internal var miningCooldown = 0
 
     companion object {
         private const val MINING_COOLDOWN = 40 // ticks
@@ -40,7 +40,7 @@ class ExcavatorCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         mineBlock()
     }
 
-    private fun mineBlock() {
+    internal fun mineBlock() {
         val facing = cachedState.get(ExcavatorCoreBlock.FACING)
         val targetPos = pos.offset(facing)
         val targetState = world!!.getBlockState(targetPos)
@@ -58,7 +58,7 @@ class ExcavatorCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         }
     }
 
-    private fun insertStack(stack: ItemStack) {
+    internal fun insertStack(stack: ItemStack) {
         if (stack.isEmpty) return
 
         for (i in 0 until size()) {
