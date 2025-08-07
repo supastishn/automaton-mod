@@ -1,6 +1,6 @@
-package com.example.ancientautomatons.block
+package com.supastishn.ancientautomatons.block
 
-import com.example.ancientautomatons.AncientAutomatons
+import com.supastishn.ancientautomatons.AncientAutomatons
 import net.fabricmc.fabric.api.`object`.builder.v1.block.FabricBlockSettings
 import net.minecraft.block.Block
 import net.minecraft.block.BlockState

@@ -1,6 +1,6 @@
-package com.example.ancientautomatons.block
+package com.supastishn.ancientautomatons.block
 
-import com.example.ancientautomatons.AncientAutomatons
+import com.supastishn.ancientautomatons.AncientAutomatons
 import net.minecraft.block.BlockState
 import net.minecraft.block.entity.BlockEntity
 import net.minecraft.entity.LivingEntity

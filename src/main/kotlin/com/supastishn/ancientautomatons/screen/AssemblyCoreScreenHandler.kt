@@ -1,7 +1,7 @@
-package com.example.ancientautomatons.screen
+package com.supastishn.ancientautomatons.screen
 
-import com.example.ancientautomatons.AncientAutomatons
-import com.example.ancientautomatons.block.AssemblyCoreBlockEntity
+import com.supastishn.ancientautomatons.AncientAutomatons
+import com.supastishn.ancientautomatons.block.AssemblyCoreBlockEntity
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.entity.player.PlayerInventory
 import net.minecraft.inventory.Inventory

@@ -1,10 +1,10 @@
-package com.example.ancientautomatons
+package com.supastishn.ancientautomatons
 
-import com.example.ancientautomatons.block.AssemblyCoreBlock
-import com.example.ancientautomatons.block.DefenseTurretBlock
-import com.example.ancientautomatons.block.ExcavatorCoreBlock
-import com.example.ancientautomatons.screen.AssemblyCoreScreenHandler
-import com.example.ancientautomatons.screen.ExcavatorCoreScreenHandler
+import com.supastishn.ancientautomatons.block.AssemblyCoreBlock
+import com.supastishn.ancientautomatons.block.DefenseTurretBlock
+import com.supastishn.ancientautomatons.block.ExcavatorCoreBlock
+import com.supastishn.ancientautomatons.screen.AssemblyCoreScreenHandler
+import com.supastishn.ancientautomatons.screen.ExcavatorCoreScreenHandler
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.`object`.builder.v1.block.FabricBlockSettings
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings

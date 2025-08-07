@@ -18,7 +18,7 @@
     "main": [
       {
         "adapter": "kotlin",
-        "value": "com.example.ancientautomatons.AncientAutomatons"
+        "value": "com.supastishn.ancientautomatons.AncientAutomatons"
       }
     ]
   },

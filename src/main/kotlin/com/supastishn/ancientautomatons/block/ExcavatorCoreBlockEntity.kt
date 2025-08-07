@@ -1,6 +1,6 @@
-package com.example.ancientautomatons.block
+package com.supastishn.ancientautomatons.block
 
-import com.example.ancientautomatons.screen.ExcavatorCoreScreenHandler
+import com.supastishn.ancientautomatons.screen.ExcavatorCoreScreenHandler
 import net.minecraft.block.Block
 import net.minecraft.block.BlockState
 import net.minecraft.block.entity.BlockEntity
@@ -51,7 +51,7 @@ class ExcavatorCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         }
 
         val drops = Block.getDroppedStacks(targetState, world as ServerWorld, targetPos, world!!.getBlockEntity(targetPos))
-        world!!.breakBlock(targetPos, true)
+        world!!.breakBlock(targetPos, false)
 
         for (drop in drops) {
             insertStack(drop)
