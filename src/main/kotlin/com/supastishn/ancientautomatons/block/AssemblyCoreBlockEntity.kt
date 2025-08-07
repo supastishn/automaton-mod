@@ -23,8 +23,8 @@ class AssemblyCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     private val inventory = DefaultedList.ofSize(7, ItemStack.EMPTY) // 6 input slots + 1 output slot
     
     companion object {
-        private const val INPUT_SLOTS = 6
-        private const val OUTPUT_SLOT = 6
+        internal const val INPUT_SLOTS = 6
+        internal const val OUTPUT_SLOT = 6
     }
     
     override fun createMenu(syncId: Int, playerInventory: PlayerInventory, player: PlayerEntity): ScreenHandler {
@@ -82,7 +82,7 @@ class AssemblyCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         }
     }
     
-    private fun tryAssembleItem() {
+    internal fun tryAssembleItem() {
         // Check if we can assemble a golem part
         val result = getAssemblyResult()
         if (result.isEmpty) return
@@ -98,7 +98,7 @@ class AssemblyCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         }
     }
     
-    private fun getAssemblyResult(): ItemStack {
+    internal fun getAssemblyResult(): ItemStack {
         // Check for Golem recipe: 1 core, 2 arms, 2 legs
         if (getStack(0).item == AncientAutomatons.GOLEM_CORE_ITEM &&
             getStack(1).item == AncientAutomatons.GOLEM_ARM_ITEM &&
@@ -113,7 +113,7 @@ class AssemblyCoreBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         return ItemStack.EMPTY
     }
     
-    private fun consumeInputs() {
+    internal fun consumeInputs() {
         // Consume items from input slots (slots 0-5)
         for (i in 0 until INPUT_SLOTS) {
             val stack = getStack(i)
